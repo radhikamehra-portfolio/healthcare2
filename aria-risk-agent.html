@@ -415,7 +415,7 @@
           </div>
         </div>
         <div style="margin-top:6px;font-size:11px;color:var(--accent2);line-height:1.6;padding:8px;background:rgba(167,139,250,0.07);border-radius:6px;border-left:2px solid var(--accent)">
-          AGNOSIA operates in <strong>unanticipatable space</strong> — generating scenarios that have no established response protocol, no historical precedent, and no current risk management framework.
+          AGNOSIA generates scenarios with <strong>no existing hospital protocol</strong>. The goal isn't to plan for each one specifically — it's to build the kind of resilience that holds up regardless of what happens.
         </div>
       </div>
 
@@ -428,98 +428,21 @@
       <!-- Header -->
       <div class="main-header">
         <div>
-          <h1 id="pageTitle">AGNOSIA — Unanticipatable Risk Intelligence Dashboard
-            <small>These scenarios have no existing hospital protocol, no historical precedent, and cannot be anticipated from current data. Configure context and activate the engine.</small>
+          <h1 id="pageTitle">AGNOSIA — Unknown Risk Dashboard
+            <small>Scenarios that can't be anticipated from any existing data, precedent, or playbook. Click any row to explore it.</small>
           </h1>
         </div>
         <div class="state-badges">
-          <span class="sbadge idle" id="badge1">WORLD MODEL: IDLE</span>
-          <span class="sbadge idle" id="badge2">IMAGINATION: IDLE</span>
-          <span class="sbadge idle" id="badge3">EVAL: IDLE</span>
+          <span class="sbadge idle" id="badge1">IDLE</span>
+          <span class="sbadge idle" id="badge2">IDLE</span>
+          <span class="sbadge idle" id="badge3">IDLE</span>
         </div>
       </div>
 
-      <!-- KPIs -->
-      <div class="kpi-row">
-        <div class="kpi c-danger">
-          <div class="kpi-label">Unknown Risk Score</div>
-          <div class="kpi-val" id="kpiScore">—</div>
-          <div class="kpi-sub">imagined scenarios / 100</div>
-        </div>
-        <div class="kpi c-warn">
-          <div class="kpi-label">Scenarios Generated</div>
-          <div class="kpi-val" id="kpiScenarios">—</div>
-          <div class="kpi-sub">none exist in any playbook</div>
-        </div>
-        <div class="kpi c-accent">
-          <div class="kpi-label">Top Threat Probability</div>
-          <div class="kpi-val" id="kpiTopProb">—</div>
-          <div class="kpi-sub">hardest to defend against</div>
-        </div>
-        <div class="kpi c-cyan">
-          <div class="kpi-label">Max Unknown Exposure</div>
-          <div class="kpi-val" id="kpiExposure">—</div>
-          <div class="kpi-sub">unmitigatable direct loss</div>
-        </div>
-      </div>
-
-      <!-- AGNOSIA imagination stream -->
-      <div class="thinking-card">
-        <h3><span style="color:var(--accent2)">◈</span> AGNOSIA Imagination Stream — Generating the Unknown Unknowns</h3>
-        <div class="thinking-stream" id="thinkStream">
-          <div class="tline info">[ AGNOSIA ] Waiting for activation. Configure local context and facility details, then activate the engine.</div>
-          <div class="tline unk">[ MODE ] This engine works in a fundamentally different space from SIBYL. SIBYL models what will probably happen. AGNOSIA imagines what has never happened — no protocol, no precedent, no roadmap.</div>
-        </div>
-      </div>
-
-      <!-- Charts -->
-      <div class="chart-row">
-        <div class="chart-card">
-          <h3><span class="dot" style="background:var(--danger)"></span> Imagined Risk Category Breakdown — Unknown Space Only</h3>
-          <div id="catChart" style="height:200px"></div>
-        </div>
-        <div class="chart-card">
-          <h3><span class="dot" style="background:var(--accent2)"></span> Imagined Probability vs. Impact — These Are Not Forecasts</h3>
-          <div id="matrixChart" style="height:200px"></div>
-        </div>
-      </div>
-
-      <!-- World Signals -->
-      <div class="world-row">
-        <div class="world-card">
-          <h4>🌍 Climate Signals — Beyond Historical Bounds</h4>
-          <div id="climateSignals"></div>
-        </div>
-        <div class="world-card">
-          <h4>🧬 Demographic Shift Signals — Invisible Until They Aren't</h4>
-          <div id="demoSignals"></div>
-        </div>
-        <div class="world-card">
-          <h4>⚡ Technology Instability — Systems Not Yet Stress-Tested</h4>
-          <div id="techSignals"></div>
-        </div>
-      </div>
-
-      <!-- Local Context Panel -->
-      <div class="context-panel" id="contextPanel" style="display:none">
-        <h3>📍 Facility &amp; Community Profile — <span id="contextCityName" style="color:var(--accent2)"></span></h3>
-        <div class="context-grid" id="contextGrid"></div>
-        <div class="context-notes" id="contextNotes"></div>
-      </div>
-
-      <!-- Unknown Failure Cascade Story -->
-      <div class="dept-section">
-        <h3 id="deptTitle">🏥 Department Dependency — How This Unknown Scenario Propagates Without a Map</h3>
-        <div class="dept-subtitle" id="deptSubtitle">Activate AGNOSIA to see how the top unknown scenario cascades across departments — unlike SIBYL, the cascade boundaries here are uncertain and cannot be fully defined in advance</div>
-        <div class="cascade-story" id="cascadeStory">
-          <div style="text-align:center;color:var(--muted);padding:20px 0;font-size:12px">Activate AGNOSIA to generate the cascade story</div>
-        </div>
-      </div>
-
-      <!-- Risk Register -->
+      <!-- RISK REGISTER — first thing on the page so users pick a scenario and explore it -->
       <div class="register-card">
         <h3>
-          🔍 AGNOSIA Risk Register — Imagined Scenarios Not in Any Existing Playbook
+          Scenarios — click any row to load details below
           <div class="filter-row">
             <button class="filter-btn active" onclick="filterReg('all',this)">All</button>
             <button class="filter-btn" onclick="filterReg('critical',this)">Critical</button>
@@ -528,23 +451,100 @@
           </div>
         </h3>
         <div class="risk-list" id="riskList">
-          <div style="text-align:center;color:var(--muted);padding:30px 0;font-size:13px">Activate AGNOSIA to generate unknown risk scenarios</div>
+          <div style="text-align:center;color:var(--muted);padding:30px 0;font-size:13px">Activate AGNOSIA to generate scenarios</div>
         </div>
       </div>
 
-      <!-- Cost-Benefit Analysis -->
+      <!-- KPIs — update when a scenario is selected -->
+      <div class="kpi-row">
+        <div class="kpi c-danger">
+          <div class="kpi-label">Overall Risk Score</div>
+          <div class="kpi-val" id="kpiScore">—</div>
+          <div class="kpi-sub">across all scenarios</div>
+        </div>
+        <div class="kpi c-warn">
+          <div class="kpi-label">Scenarios</div>
+          <div class="kpi-val" id="kpiScenarios">—</div>
+          <div class="kpi-sub">none in any playbook</div>
+        </div>
+        <div class="kpi c-accent">
+          <div class="kpi-label">Selected: Probability</div>
+          <div class="kpi-val" id="kpiTopProb">—</div>
+          <div class="kpi-sub">imagined likelihood</div>
+        </div>
+        <div class="kpi c-cyan">
+          <div class="kpi-label">Selected: Max Exposure</div>
+          <div class="kpi-val" id="kpiExposure">—</div>
+          <div class="kpi-sub">if no resilience investment</div>
+        </div>
+      </div>
+
+      <!-- AGNOSIA run log -->
+      <div class="thinking-card">
+        <h3><span style="color:var(--accent2)">◈</span> Engine Log</h3>
+        <div class="thinking-stream" id="thinkStream">
+          <div class="tline info">[ AGNOSIA ] Configure the sidebar and hit Activate to generate scenarios.</div>
+          <div class="tline unk">[ NOTE ] Every scenario here has no existing hospital protocol. That's the whole point — these are things you can't plan for directly, only build resilience against.</div>
+        </div>
+      </div>
+
+      <!-- Charts — update when a scenario is selected -->
+      <div class="chart-row">
+        <div class="chart-card">
+          <h3><span class="dot" style="background:var(--danger)"></span> Scenario Types</h3>
+          <div id="catChart" style="height:200px"></div>
+        </div>
+        <div class="chart-card">
+          <h3><span class="dot" style="background:var(--accent2)"></span> Probability vs. Impact (imagined — not forecasts)</h3>
+          <div id="matrixChart" style="height:200px"></div>
+        </div>
+      </div>
+
+      <!-- World Signals -->
+      <div class="world-row">
+        <div class="world-card">
+          <h4>🌍 Climate signals</h4>
+          <div id="climateSignals"></div>
+        </div>
+        <div class="world-card">
+          <h4>🧬 Demographic signals</h4>
+          <div id="demoSignals"></div>
+        </div>
+        <div class="world-card">
+          <h4>⚡ Technology signals</h4>
+          <div id="techSignals"></div>
+        </div>
+      </div>
+
+      <!-- Local Context Panel -->
+      <div class="context-panel" id="contextPanel" style="display:none">
+        <h3>📍 Facility Profile — <span id="contextCityName" style="color:var(--accent2)"></span></h3>
+        <div class="context-grid" id="contextGrid"></div>
+        <div class="context-notes" id="contextNotes"></div>
+      </div>
+
+      <!-- Department Cascade — updates when a scenario is selected -->
+      <div class="dept-section">
+        <h3 id="deptTitle">🏥 Department Impact — select a scenario above</h3>
+        <div class="dept-subtitle" id="deptSubtitle">Shows how the selected scenario would spread across hospital departments. The cascade path is uncertain — that's what makes these scenarios hard to plan for.</div>
+        <div class="cascade-story" id="cascadeStory">
+          <div style="text-align:center;color:var(--muted);padding:20px 0;font-size:12px">Select a scenario to see its department impact</div>
+        </div>
+      </div>
+
+      <!-- Cost-Benefit — updates when a scenario is selected -->
       <div class="cba-section">
-        <h3>💰 Resilience Investment Analysis (not mitigation — you can't mitigate what you can't anticipate) — <span class="cba-scenario-name" id="cbaTitle">Select a scenario from the register above</span></h3>
+        <h3>💰 Resilience Investment — <span class="cba-scenario-name" id="cbaTitle">select a scenario above</span></h3>
         <div id="cbaContent">
-          <div style="text-align:center;color:var(--muted);padding:20px 0;font-size:13px">Click any scenario in the risk register to load resilience investment analysis</div>
+          <div style="text-align:center;color:var(--muted);padding:20px 0;font-size:13px">Select a scenario to see what resilience investment would help</div>
         </div>
       </div>
 
       <!-- Recommendations -->
       <div class="rec-section">
-        <h3>🛡️ Adaptive Resilience Recommendations — Building Capacity for Scenarios That Don't Exist Yet</h3>
+        <h3>🛡️ What to Do — Building resilience for scenarios that haven't happened yet</h3>
         <div class="rec-list" id="recList">
-          <div style="text-align:center;color:var(--muted);padding:20px 0;font-size:13px">Activate AGNOSIA to generate adaptive resilience recommendations</div>
+          <div style="text-align:center;color:var(--muted);padding:20px 0;font-size:13px">Activate AGNOSIA to generate recommendations</div>
         </div>
       </div>
 
@@ -601,6 +601,7 @@
 let catChart, matrixChart;
 let allRisks = [];
 let currentFilter = 'all';
+let activeRiskRank = null; // which scenario row is highlighted
 
 // ── Unknown/unanticipatable risk scenarios by region ──
 // These are IMAGINED scenarios outside standard risk management — the unknown unknowns.
@@ -742,9 +743,9 @@ async function runARIA(){ // AGNOSIA engine entry point
   statusLabel.textContent = 'Processing';
   statusLabel.style.color = 'var(--warn)';
 
-  setBadge('badge1','WORLD MODEL: ACTIVE','running');
-  setBadge('badge2','IMAGINATION: IDLE','idle');
-  setBadge('badge3','EVAL: IDLE','idle');
+  setBadge('badge1','Building world model…','running');
+  setBadge('badge2','IDLE','idle');
+  setBadge('badge3','IDLE','idle');
 
   clearThink();
 
@@ -778,8 +779,8 @@ async function runARIA(){ // AGNOSIA engine entry point
   if(blackswan) await addThink(`[ ⚠ BLACKSWAN ] Tail-risk imagination activated — events with no precedent`, 'warn', 3100);
   await addThink(`[ AGNOSIA ] World model constructed · Local context: ${cityName} · Entering imagination phase…`, 'unk', 3500);
 
-  setBadge('badge1','WORLD MODEL: READY','low');
-  setBadge('badge2','IMAGINATION: ACTIVE','running');
+  setBadge('badge1','World model ready','low');
+  setBadge('badge2','Generating scenarios…','running');
 
   await addThink(`[ IMAGINE ] Cross-referencing facility profile with failure mode spaces OUTSIDE existing playbooks…`, 'info', 4100);
   await addThink(`[ IMAGINE ] Generating scenarios at the intersection of: technology, climate, behavior, supply, and emergence…`, 'unk', 4700);
@@ -815,10 +816,10 @@ async function runARIA(){ // AGNOSIA engine entry point
   await addThink(`[ IMAGINE ] ${risks.length} novel unanticipatable scenarios generated`, 'ok', 5300);
   await addThink(`[ IMAGINE ] Each scenario has NO existing hospital response protocol — by definition`, 'unk', 5900);
 
-  setBadge('badge2','IMAGINATION: COMPLETE','low');
-  setBadge('badge3','EVAL: ACTIVE','running');
+  setBadge('badge2','Scenarios ready','low');
+  setBadge('badge3','Scoring…','running');
 
-  await addThink(`[ EVAL ] Scoring: these risks exist OUTSIDE the known-unknown space`, 'info', 6500);
+  await addThink(`[ EVAL ] Scoring scenarios — none of these appear in any existing hospital playbook`, 'info', 6500);
   await addThink(`[ EVAL ] Top unanticipated scenario: "${risks[0].name}"`, 'warn', 7100);
 
   const topProb = risks[0].prob;
@@ -829,7 +830,7 @@ async function runARIA(){ // AGNOSIA engine entry point
   await addThink(`[ EVAL ] Estimated maximum unanticipated exposure: ${fmt$M(maxExposure)}`, 'warn', 8300);
   await addThink(`[ AGNOSIA ] ✓ ${risks.length} unknown scenarios registered. ${risks.filter(r=>r.sev==='critical').length} CRITICAL · ${risks.filter(r=>r.sev==='high').length} HIGH without any existing playbook.`, 'ok', 9000);
 
-  setBadge('badge3','EVAL: COMPLETE','low');
+  setBadge('badge3','Done','low');
 
   setTimeout(()=>{
     animNum('kpiScore', composite);
@@ -837,15 +838,16 @@ async function runARIA(){ // AGNOSIA engine entry point
     document.getElementById('kpiTopProb').textContent = topProb+'%';
     document.getElementById('kpiExposure').textContent = fmt$M(maxExposure);
 
-    document.getElementById('pageTitle').innerHTML = `AGNOSIA — ${hospName} · ${cityName} <small>${risks.length} unanticipatable scenarios · Composite score ${composite}/100</small>`;
+    document.getElementById('pageTitle').innerHTML = `AGNOSIA — ${hospName} · ${cityName} <small>${risks.length} imagined scenarios · Overall score ${composite}/100 · Click any row to explore</small>`;
 
     updateCatChart(risks);
     updateMatrixChart(risks);
     renderWorldSignals(region, climate, geopolitical, techfail, infraAge, medAge, poverty);
     renderRiskRegister(risks, currentFilter);
     renderLocalContextAgnosia(cityName, popSize, localIndustry, localNotes, infraAge, beds, facilType, hospName);
-    renderUnknownCascadeStory(risks[0], computeDeptImpacts(risks[0]), cityName, facilType);
     renderAdaptiveRecs(risks, beds, infraAge);
+    // Auto-select top scenario so tiles are populated immediately
+    selectScenario(risks[0], 1);
 
     statusDot.style.background = composite>60?'var(--danger)':'var(--warn)';
     statusDot.style.boxShadow = `0 0 8px ${composite>60?'var(--danger)':'var(--warn)'}`;
@@ -905,8 +907,8 @@ function renderUnknownCascadeStory(risk, impacts, cityName, facilType) {
   const subtitle = document.getElementById('deptSubtitle');
   const facilLabels = { community:'Community Hospital', academic:'Academic Medical Center', rural:'Rural Critical Access', trauma:'Level I Trauma Center', childrens:"Children's Hospital", veterans:'VA Hospital' };
 
-  title.textContent = `🏥 Unknown Failure Cascade — "${risk.name}"`;
-  subtitle.textContent = `How this unanticipated scenario would propagate through ${facilLabels[facilType] || facilType} at ${cityName} · Unknown pathway — cascade boundaries cannot be precisely defined in advance`;
+  title.textContent = `🏥 Department Impact — "${risk.name}"`;
+  subtitle.textContent = `How this scenario spreads through ${facilLabels[facilType] || facilType} at ${cityName} — the cascade path is uncertain because there's no existing playbook for this`;
 
   const sorted = DEPARTMENTS_ARIA
     .map(d => ({ ...d, score: impacts[d.id] || 0 }))
@@ -923,33 +925,33 @@ function renderUnknownCascadeStory(risk, impacts, cityName, facilType) {
     const pillColor = d.score >= 70 ? '#ef4444' : d.score >= 45 ? '#f59e0b' : '#a78bfa';
     const barColor = pillColor;
     const sevLabel = d.score >= 70 ? 'Critical' : d.score >= 45 ? 'High' : 'Moderate';
-    const triggerLabel = prim ? ' · ⚡ Trigger point' : ' · → Cascade';
-    const timingNote = prim ? 'Direct trigger' : `Via unknown pathway from ${cfg.primary.join('/')}`;
+    const triggerLabel = prim ? ' · ⚡ First hit' : ' · → Downstream';
+    const timingNote = prim ? 'Where it starts' : `Spreads from ${cfg.primary.join('/')}`;
 
-    // Generic unknown narrative per dept
+    // Plain-language impact per dept
     const UNKNOWN_WHAT = {
-      ED:'Emergency Department overwhelmed by this unknown presentation — triage protocols do not match the scenario',
-      ICU:'ICU faces patient deterioration from a cause outside existing clinical protocols',
-      OR:'Surgery and OR disrupted — the failure mode affects either access, supplies, or patient safety in an unknown way',
-      EHR:'Electronic health records and IT systems disrupted — the attack vector or failure pathway is not in any existing playbook',
-      PHARM:'Pharmacy and medication supply chain affected — substitution options may not exist for this scenario',
-      RAD:'Radiology and imaging disrupted — clinical decisions must proceed without imaging support',
-      LAB:'Laboratory services compromised — test results unavailable or unreliable for this scenario type',
-      POWER:'Power and utilities infrastructure destabilized — cascade into clinical systems begins',
-      SUPPLY:'Supply chain disrupted in an unknown configuration — standard shortage protocols may not apply',
-      ADMIN:'Administrative coordination fails — the scenario creates demands outside any staffing or operations protocol',
+      ED:'ED gets hit first or early — staff don\'t recognize what they\'re dealing with, so standard triage doesn\'t fit',
+      ICU:'ICU patients deteriorate from something outside the clinical protocols staff have trained for',
+      OR:'Surgery gets disrupted — whether it\'s access, supplies, or patient safety depends on the scenario',
+      EHR:'Health records and IT go down — the attack or failure path isn\'t in any existing IT playbook',
+      PHARM:'Pharmacy and medication supply affected — substitutes may not exist for this type of event',
+      RAD:'Imaging goes down — clinical decisions have to proceed without scans',
+      LAB:'Lab results become unavailable or unreliable — clinical teams are flying blind',
+      POWER:'Power or utilities fail — everything that runs on electricity is now at risk',
+      SUPPLY:'Supply chain breaks in an unexpected way — standard shortage procedures may not apply',
+      ADMIN:'Admin and coordination break down — the scenario creates demands no staffing plan covers',
     };
     const UNKNOWN_CONSEQUENCE = {
-      ED:'Staff may inadvertently escalate the scenario by applying incorrect response protocols',
-      ICU:'Care quality degrades as staff improvise responses to an uncharted clinical situation',
-      OR:'Surgical caseload backs up; emergent cases must proceed under improvised conditions',
-      EHR:'Entire clinical operation degrades to paper-based processes for an unknown duration',
-      PHARM:'Medication errors increase; some patients may not receive appropriate treatment at all',
-      RAD:'Clinical decision-making is impaired — imaging-dependent diagnoses delayed indefinitely',
-      LAB:'Critical clinical decisions made without laboratory confirmation — increased error risk',
-      POWER:'Every department dependent on powered equipment enters simultaneous crisis',
-      SUPPLY:'Care rationing begins — which patients get what supplies becomes a clinical ethics decision',
-      ADMIN:'Coordination breakdowns amplify every other department failure — the meta-cascade accelerates',
+      ED:'Staff may make it worse by using the wrong response — the protocol doesn\'t fit the situation',
+      ICU:'Care quality drops as staff improvise in a situation they\'ve never trained for',
+      OR:'Surgical backlog builds up; emergencies have to continue under improvised conditions',
+      EHR:'The whole hospital shifts to paper — no one knows how long it will last',
+      PHARM:'Medication errors go up; some patients may not get what they need at all',
+      RAD:'Any diagnosis that needs imaging gets delayed indefinitely',
+      LAB:'Clinical decisions get made without lab confirmation — higher chance of errors',
+      POWER:'Any department running on powered equipment hits crisis simultaneously',
+      SUPPLY:'Rationing starts — who gets what becomes an ethical decision, not a supply one',
+      ADMIN:'Every other department failure gets amplified as coordination collapses',
     };
 
     const step = document.createElement('div');
@@ -962,9 +964,9 @@ function renderUnknownCascadeStory(risk, impacts, cityName, facilType) {
           <span class="step-impact-pill" style="background:${pillBg};color:${pillColor}">${sevLabel} · ${d.score}/100${triggerLabel}</span>
           <span style="font-size:10px;color:var(--muted);font-weight:400;margin-left:4px">${timingNote}</span>
         </div>
-        <div class="step-desc">${UNKNOWN_WHAT[d.id] || 'Department disrupted by this unknown event'}</div>
-        <div class="step-consequence">→ ${UNKNOWN_CONSEQUENCE[d.id] || 'Downstream impact — cascade pathway unknown until event occurs'}</div>
-        <div style="font-size:10px;color:var(--accent2);margin-top:3px;font-style:italic">⚠ No existing protocol covers this cascade — adaptive response required</div>
+        <div class="step-desc">${UNKNOWN_WHAT[d.id] || 'Department disrupted by this scenario'}</div>
+        <div class="step-consequence">→ ${UNKNOWN_CONSEQUENCE[d.id] || 'Downstream impact — exact path unknown until the event unfolds'}</div>
+        <div style="font-size:10px;color:var(--accent2);margin-top:3px;font-style:italic">No existing protocol covers this — the response has to be improvised</div>
         <div class="dept-score-bar">
           <div class="dept-score-track"><div class="dept-score-fill" style="width:0%;background:${barColor}" data-w="${d.score}"></div></div>
           <span class="dept-score-label" style="color:${barColor}">${d.score}%</span>
@@ -977,7 +979,7 @@ function renderUnknownCascadeStory(risk, impacts, cityName, facilType) {
   // Add cascade rationale at bottom
   const note = document.createElement('div');
   note.style.cssText = 'margin-top:12px;padding:10px;background:rgba(167,139,250,0.07);border-radius:6px;font-size:11px;color:var(--accent2);border-left:2px solid var(--accent);line-height:1.6';
-  note.innerHTML = `<strong>Why the cascade boundaries are uncertain:</strong> ${cfg.note}`;
+  note.innerHTML = `<strong>Why the spread is uncertain:</strong> ${cfg.note}`;
   story.appendChild(note);
 
   requestAnimationFrame(() => {
@@ -1065,7 +1067,7 @@ function renderRiskRegister(risks, filter){
   list.innerHTML = '';
   const filtered = filter==='all' ? risks : risks.filter(r=>r.sev===filter);
   if(filtered.length===0){
-    list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px 0;font-size:13px">No ${filter} severity risks in this configuration</div>`;
+    list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px 0;font-size:13px">No ${filter} scenarios in this configuration</div>`;
     return;
   }
   filtered.forEach((r,i)=>{
@@ -1075,14 +1077,15 @@ function renderRiskRegister(risks, filter){
     const composite = Math.round((r.prob/100)*(r.impact/100)*100);
     const item = document.createElement('div');
     item.className = `risk-item ${sevClass}`;
+    if (rank === activeRiskRank) item.style.background = 'var(--card2)';
+    item.id = `risk-row-${rank}`;
     item.innerHTML = `
       <div class="risk-rank">#${rank}</div>
       <div class="risk-body">
         <div class="risk-name">${r.name}</div>
         <div class="risk-tags">
           <span class="rtag ${r.cat}">${r.cat}</span>
-          <span class="rtag unknown">unknown-unknown</span>
-          <span class="rtag">P×I: ${composite}</span>
+          <span class="rtag">score: ${composite}</span>
         </div>
       </div>
       <div class="risk-prob">
@@ -1094,12 +1097,40 @@ function renderRiskRegister(risks, filter){
           <text x="22" y="26" text-anchor="middle" fill="${CAT_COLORS[r.cat]}" font-size="10" font-weight="700">${r.prob}%</text>
         </svg>
       </div>
-      <div class="risk-impact"><strong style="color:${r.impact>=75?'var(--danger)':r.impact>=50?'var(--warn)':'var(--green)'}">Impact ${r.impact}</strong><br/>severity</div>
+      <div class="risk-impact"><strong style="color:${r.impact>=75?'var(--danger)':r.impact>=50?'var(--warn)':'var(--green)'}">Impact ${r.impact}</strong><br/>score</div>
       <span class="risk-sev ${sevPill}">${r.sev.toUpperCase()}</span>
     `;
-    item.onclick = ()=>openRiskModal(r, rank);
+    item.onclick = ()=>selectScenario(r, rank);
     list.appendChild(item);
   });
+}
+
+// selectScenario — wires a register row click to update all tiles on the page
+function selectScenario(r, rank) {
+  if (!r) return;
+  activeRiskRank = rank;
+
+  // Highlight the active row, clear others
+  document.querySelectorAll('.risk-item').forEach(el => { el.style.background = ''; });
+  const activeEl = document.getElementById(`risk-row-${rank}`);
+  if (activeEl) activeEl.style.background = 'var(--card2)';
+
+  // Update KPIs for selected scenario
+  const beds = document.getElementById('beds').value;
+  const exposure = clamp(parseInt(beds) * rand(2000, 6000) * (r.impact/50), 500000, 500000000);
+  animNum('kpiTopProb', r.prob);
+  document.getElementById('kpiExposure').textContent = fmt$M(exposure);
+
+  // Update cascade story
+  const cityName = document.getElementById('cityName').value || 'Unknown Location';
+  const facilType = document.getElementById('facilType').value;
+  renderUnknownCascadeStory(r, computeDeptImpacts(r), cityName, facilType);
+
+  // Update CBA
+  renderCBA(r, beds);
+
+  // Scroll CBA into view smoothly so user sees the update
+  document.getElementById('cbaContent').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function filterReg(f, btn){
@@ -1163,7 +1194,7 @@ function renderCBA(risk, beds){
   </div>`;
 
   html += `<div style="margin-bottom:14px;padding:10px;background:rgba(167,139,250,0.08);border-radius:6px;font-size:12px;color:var(--accent2);border-left:3px solid var(--accent);line-height:1.6">
-    <strong>Key distinction from SIBYL:</strong> SIBYL's cost-benefit analysis compares the cost of a specific fix against a specific known event. AGNOSIA cannot do that — this scenario has no precedent. Instead, we invest in detection speed, physical resilience, and adaptive capacity — capabilities that reduce exposure across <em>any</em> unknown event, not just this one.
+    You can't mitigate a scenario you can't anticipate. So instead of spending on this specific event, we invest in <strong>detection, resilience, and adaptability</strong> — things that help regardless of what unknown event actually hits.
   </div>`;
 
   html += `<div class="cba-grid">`;
@@ -1262,53 +1293,13 @@ function renderAdaptiveRecs(risks, beds, infraAge){
         <span>Value: <strong>${r.saving}</strong></span>
       </div>
       <div class="rec-desc">${r.desc}</div>
-      <div class="rec-why">→ Why AGNOSIA (not SIBYL) recommends this: ${r.why}</div>
+      <div class="rec-why">→ ${r.why}</div>
     `;
     list.appendChild(item);
   });
 }
 
-function openRiskModal(r, rank){
-  const composite = Math.round((r.prob/100)*(r.impact/100)*100);
-  const beds = document.getElementById('beds').value;
-  const financial = fmt$M(clamp(parseInt(beds)*rand(1500,5000)*(r.impact/50), 100000, 500000000));
-
-  // Also trigger CBA and cascade story
-  renderCBA(r, beds);
-  const cityName = document.getElementById('cityName').value || 'Unknown Location';
-  const facilType = document.getElementById('facilType').value;
-  renderUnknownCascadeStory(r, computeDeptImpacts(r), cityName, facilType);
-
-  document.getElementById('modalContent').innerHTML = `
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
-      <span class="rtag ${r.cat}" style="font-size:11px">${r.cat}</span>
-      <span class="rtag unknown" style="font-size:11px">unknown-unknown</span>
-      <span class="risk-sev sev-pill-${r.sev}" style="font-size:11px">${r.sev.toUpperCase()}</span>
-    </div>
-    <h2>#${rank} — ${r.name}</h2>
-    <div style="margin:8px 0;padding:8px;background:rgba(167,139,250,0.08);border-radius:6px;font-size:12px;color:var(--accent2);border-left:2px solid var(--accent)">
-      ⚠ This scenario is classified as an <strong>unknown unknown</strong> — it has no existing hospital response protocol and cannot be fully anticipated with current context or data.
-    </div>
-    <div class="modal-row">
-      <div class="modal-stat"><div class="ms-val">${r.prob}%</div><div class="ms-label">Imagined Probability</div></div>
-      <div class="modal-stat"><div class="ms-val">${r.impact}</div><div class="ms-label">Impact Score</div></div>
-      <div class="modal-stat"><div class="ms-val">${financial}</div><div class="ms-label">Est. Max Exposure</div></div>
-    </div>
-    <div class="modal-section">
-      <h4>Scenario Description</h4>
-      <p>${r.desc}</p>
-    </div>
-    <div class="modal-section">
-      <h4>Adaptive Preparedness Actions (Principles, Not Protocols)</h4>
-      <div class="action-list">${r.actions.map(a=>`<div class="action-item">${a}</div>`).join('')}</div>
-    </div>
-    <div class="unknowable-note">
-      <strong>⚠ Why standard mitigation doesn't apply:</strong> This scenario exists outside the known-unknown space. Standard mitigation assumes you know what you're preparing for. Preparedness here means building detection, resilience, and adaptive capacity — not writing a specific protocol for a specific event that, by definition, has no historical analog.
-    </div>
-  `;
-  document.getElementById('modalOverlay').classList.add('open');
-}
-
+// Modal kept minimal — selectScenario handles all in-page updates now
 function closeModal(e){
   if(e.target===document.getElementById('modalOverlay')){
     document.getElementById('modalOverlay').classList.remove('open');
