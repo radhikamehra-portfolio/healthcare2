@@ -188,15 +188,24 @@
   .cba-verdict { margin-top:10px; padding:10px; background:rgba(167,139,250,0.08); border-radius:6px; font-size:12px; line-height:1.6; color:var(--text); border-left:3px solid var(--accent); }
   .cba-verdict strong { color:var(--accent2); }
   .unknown-caveat { margin-top:8px; padding:8px; background:rgba(234,179,8,0.08); border-radius:6px; font-size:11px; color:var(--warn); border-left:2px solid var(--warn); }
+  /* Research agenda */
+  .research-section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .research-section h3 { font-size:12px; font-weight:600; color:var(--muted); margin-bottom:12px; }
+  .research-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .research-item { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px 12px; border-left:3px solid var(--accent); }
+  .research-item .r-title { font-size:12px; font-weight:600; color:var(--text); }
+  .research-item .r-desc { font-size:11px; color:var(--muted); margin-top:4px; line-height:1.5; }
+  .research-item .r-tag { font-size:9px; font-weight:700; padding:2px 7px; border-radius:10px; background:var(--dim); color:var(--muted); display:inline-block; margin-top:4px; }
 
   /* ── Recommendations ── */
   .rec-section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
   .rec-section h3 { font-size:12px; font-weight:600; color:var(--muted); margin-bottom:12px; }
   .rec-list { display:flex; flex-direction:column; gap:8px; }
-  .rec-item { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px 12px; border-left:3px solid var(--accent); }
+  .rec-item { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 14px; border-left:3px solid var(--accent); }
   .rec-item.rec-resilience { border-left-color:var(--cyan); }
   .rec-item.rec-detection { border-left-color:var(--accent2); }
   .rec-item.rec-adaptive { border-left-color:var(--warn); }
+  .rec-item .rec-why { font-size:11px; color:var(--accent2); margin-top:5px; padding:5px 8px; background:rgba(167,139,250,0.07); border-radius:4px; }
   .rec-title { font-size:13px; font-weight:600; color:var(--text); }
   .rec-meta { display:flex; gap:10px; margin-top:4px; font-size:11px; color:var(--muted); flex-wrap:wrap; }
   .rec-meta span strong { color:var(--accent2); }
@@ -419,8 +428,8 @@
       <!-- Header -->
       <div class="main-header">
         <div>
-          <h1 id="pageTitle">AGNOSIA — Unknown Risk Intelligence Dashboard
-            <small>Configure local context and activate the engine to generate unknown-unknown scenarios</small>
+          <h1 id="pageTitle">AGNOSIA — Unanticipatable Risk Intelligence Dashboard
+            <small>These scenarios have no existing hospital protocol, no historical precedent, and cannot be anticipated from current data. Configure context and activate the engine.</small>
           </h1>
         </div>
         <div class="state-badges">
@@ -435,42 +444,42 @@
         <div class="kpi c-danger">
           <div class="kpi-label">Unknown Risk Score</div>
           <div class="kpi-val" id="kpiScore">—</div>
-          <div class="kpi-sub">unanticipatable / 100</div>
+          <div class="kpi-sub">imagined scenarios / 100</div>
         </div>
         <div class="kpi c-warn">
           <div class="kpi-label">Scenarios Generated</div>
           <div class="kpi-val" id="kpiScenarios">—</div>
-          <div class="kpi-sub">novel, context-free scenarios</div>
+          <div class="kpi-sub">none exist in any playbook</div>
         </div>
         <div class="kpi c-accent">
           <div class="kpi-label">Top Threat Probability</div>
           <div class="kpi-val" id="kpiTopProb">—</div>
-          <div class="kpi-sub">highest imagined scenario</div>
+          <div class="kpi-sub">hardest to defend against</div>
         </div>
         <div class="kpi c-cyan">
           <div class="kpi-label">Max Unknown Exposure</div>
           <div class="kpi-val" id="kpiExposure">—</div>
-          <div class="kpi-sub">worst imagined case</div>
+          <div class="kpi-sub">unmitigatable direct loss</div>
         </div>
       </div>
 
       <!-- AGNOSIA imagination stream -->
       <div class="thinking-card">
-        <h3><span style="color:var(--accent2)">◈</span> AGNOSIA Imagination Stream — Unknown Unknown Generation</h3>
+        <h3><span style="color:var(--accent2)">◈</span> AGNOSIA Imagination Stream — Generating the Unknown Unknowns</h3>
         <div class="thinking-stream" id="thinkStream">
           <div class="tline info">[ AGNOSIA ] Waiting for activation. Configure local context and facility details, then activate the engine.</div>
-          <div class="tline unk">[ MODE ] This engine generates scenarios outside existing context — the unknown unknowns that standard risk registers cannot capture.</div>
+          <div class="tline unk">[ MODE ] This engine works in a fundamentally different space from SIBYL. SIBYL models what will probably happen. AGNOSIA imagines what has never happened — no protocol, no precedent, no roadmap.</div>
         </div>
       </div>
 
       <!-- Charts -->
       <div class="chart-row">
         <div class="chart-card">
-          <h3><span class="dot" style="background:var(--danger)"></span> Risk Category Breakdown (Unknown Space)</h3>
+          <h3><span class="dot" style="background:var(--danger)"></span> Imagined Risk Category Breakdown — Unknown Space Only</h3>
           <div id="catChart" style="height:200px"></div>
         </div>
         <div class="chart-card">
-          <h3><span class="dot" style="background:var(--accent2)"></span> Probability vs. Impact Matrix (Imagined Scenarios)</h3>
+          <h3><span class="dot" style="background:var(--accent2)"></span> Imagined Probability vs. Impact — These Are Not Forecasts</h3>
           <div id="matrixChart" style="height:200px"></div>
         </div>
       </div>
@@ -478,15 +487,15 @@
       <!-- World Signals -->
       <div class="world-row">
         <div class="world-card">
-          <h4>🌍 Climate Emergence Signals</h4>
+          <h4>🌍 Climate Signals — Beyond Historical Bounds</h4>
           <div id="climateSignals"></div>
         </div>
         <div class="world-card">
-          <h4>🧬 Demographic Shift Signals</h4>
+          <h4>🧬 Demographic Shift Signals — Invisible Until They Aren't</h4>
           <div id="demoSignals"></div>
         </div>
         <div class="world-card">
-          <h4>⚡ Technology Instability Signals</h4>
+          <h4>⚡ Technology Instability — Systems Not Yet Stress-Tested</h4>
           <div id="techSignals"></div>
         </div>
       </div>
@@ -500,8 +509,8 @@
 
       <!-- Unknown Failure Cascade Story -->
       <div class="dept-section">
-        <h3 id="deptTitle">🏥 Unknown Failure Cascade — How This Scenario Propagates</h3>
-        <div class="dept-subtitle" id="deptSubtitle">Activate AGNOSIA to see how the top unknown scenario propagates across departments</div>
+        <h3 id="deptTitle">🏥 Department Dependency — How This Unknown Scenario Propagates Without a Map</h3>
+        <div class="dept-subtitle" id="deptSubtitle">Activate AGNOSIA to see how the top unknown scenario cascades across departments — unlike SIBYL, the cascade boundaries here are uncertain and cannot be fully defined in advance</div>
         <div class="cascade-story" id="cascadeStory">
           <div style="text-align:center;color:var(--muted);padding:20px 0;font-size:12px">Activate AGNOSIA to generate the cascade story</div>
         </div>
@@ -510,7 +519,7 @@
       <!-- Risk Register -->
       <div class="register-card">
         <h3>
-          🔍 Unknown Risk Register — Imagined Scenarios
+          🔍 AGNOSIA Risk Register — Imagined Scenarios Not in Any Existing Playbook
           <div class="filter-row">
             <button class="filter-btn active" onclick="filterReg('all',this)">All</button>
             <button class="filter-btn" onclick="filterReg('critical',this)">Critical</button>
@@ -525,7 +534,7 @@
 
       <!-- Cost-Benefit Analysis -->
       <div class="cba-section">
-        <h3>💰 Resilience Investment Analysis — <span class="cba-scenario-name" id="cbaTitle">Select a scenario from the register above</span></h3>
+        <h3>💰 Resilience Investment Analysis (not mitigation — you can't mitigate what you can't anticipate) — <span class="cba-scenario-name" id="cbaTitle">Select a scenario from the register above</span></h3>
         <div id="cbaContent">
           <div style="text-align:center;color:var(--muted);padding:20px 0;font-size:13px">Click any scenario in the risk register to load resilience investment analysis</div>
         </div>
@@ -533,9 +542,46 @@
 
       <!-- Recommendations -->
       <div class="rec-section">
-        <h3>🛡️ Adaptive Resilience Recommendations — Preparing for the Unanticipatable</h3>
+        <h3>🛡️ Adaptive Resilience Recommendations — Building Capacity for Scenarios That Don't Exist Yet</h3>
         <div class="rec-list" id="recList">
           <div style="text-align:center;color:var(--muted);padding:20px 0;font-size:13px">Activate AGNOSIA to generate adaptive resilience recommendations</div>
+        </div>
+      </div>
+
+      <!-- Research Agenda -->
+      <div class="research-section">
+        <h3>🔬 AGNOSIA Research Agenda — Open Questions About the Unknowable</h3>
+        <div class="research-grid">
+          <div class="research-item">
+            <div class="r-title">What Makes a Risk "Unknown Unknown" vs. "Known Unknown"?</div>
+            <div class="r-desc">Our current categorization is intuitive. Research needed: build a formal taxonomy distinguishing (1) risks that exist but are unrecognized, (2) risks that have no historical analog, and (3) risks that cannot be described with current language. This taxonomy would sharpen what AGNOSIA generates vs. what belongs in SIBYL.</div>
+            <span class="r-tag">Epistemology / Taxonomy</span>
+          </div>
+          <div class="research-item">
+            <div class="r-title">How Do Hospitals Actually Respond When No Protocol Exists?</div>
+            <div class="r-desc">Our adaptive recommendations are principled but untested. Research needed: interview hospital incident commanders who have faced truly novel events (early COVID, BMS cyberattacks, rare mass casualty scenarios) to document improvised decision-making patterns and identify what made some adaptive responses successful.</div>
+            <span class="r-tag">Human Factors / Field Research</span>
+          </div>
+          <div class="research-item">
+            <div class="r-title">Can Anomaly Detection Actually Catch Unknown Unknowns Early?</div>
+            <div class="r-desc">We recommend anomaly detection as the primary detection tool for unknowns. Research needed: review the literature on novelty detection in clinical data systems to assess whether current ML approaches can reliably flag distributional shifts (e.g., unusual acuity combinations, atypical infection presentations) early enough to matter.</div>
+            <span class="r-tag">AI / Clinical Informatics</span>
+          </div>
+          <div class="research-item">
+            <div class="r-title">The Economics of Resilience vs. Preparedness Investment</div>
+            <div class="r-desc">We distinguish AGNOSIA resilience investment (N+2 utilities, flex capacity, adaptive protocols) from SIBYL mitigation investment (specific solutions to specific threats). Research needed: quantify the differential ROI — does broad resilience investment outperform specific preparedness for a given dollar, and under what circumstances?</div>
+            <span class="r-tag">Health Economics</span>
+          </div>
+          <div class="research-item">
+            <div class="r-title">Scenario Generation Validity — Are Our Imagined Risks Plausible?</div>
+            <div class="r-desc">AGNOSIA scenarios are imaginative but require validation. Research needed: present AGNOSIA scenario sets to subject matter experts (infectious disease physicians, biomedical engineers, emergency managers, climate scientists) and assess plausibility ratings, missed scenario types, and false positives.</div>
+            <span class="r-tag">Expert Validation / Scenario Planning</span>
+          </div>
+          <div class="research-item">
+            <div class="r-title">Cross-Hospital Learning for Truly Novel Events</div>
+            <div class="r-desc">Unknown unknowns become known after they happen — but that knowledge rarely spreads systematically. Research needed: map existing channels for post-event learning (ASPR AARs, TJC sentinel events, Health-ISAC reports) and identify where novel event information is currently lost, to design a better early-warning network.</div>
+            <span class="r-tag">Knowledge Management / Policy</span>
+          </div>
         </div>
       </div>
 
@@ -1090,61 +1136,91 @@ function renderCBA(risk, beds){
 
   const lossAmt = clamp(parseInt(beds) * rand(2000, 6000) * (risk.impact/50), 500000, 500000000);
   const investments = getResilienceInvestments(risk.cat, beds, risk.impact);
+  const allInvest = [...investments.detection, ...investments.resilience, ...investments.adaptive];
+  let totalCost = 0, totalReduction = 0;
+  allInvest.forEach(inv => { totalCost += inv.cost; totalReduction = 1-(1-totalReduction)*(1-inv.annualized_risk_reduction); });
+  const totalRoi = Math.round((lossAmt * totalReduction - totalCost) / totalCost * 100);
 
-  let html = `<div class="cba-grid">`;
+  let html = '';
 
-  // Unmitigated cost breakdown
-  html += `<div class="cba-card"><h4>📉 Unanticipated Scenario — Estimated Exposure</h4>`;
+  // Top 3-box summary banner (parallel to SIBYL)
+  html += `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">
+    <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em">Estimated exposure floor</div>
+      <div style="font-size:22px;font-weight:800;color:var(--danger);margin:4px 0">${fmt$M(lossAmt)}</div>
+      <div style="font-size:10px;color:var(--warn)">⚠ Could be much higher — unknown</div>
+    </div>
+    <div style="background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.3);border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em">Total resilience investment</div>
+      <div style="font-size:22px;font-weight:800;color:var(--accent2);margin:4px 0">${fmt$M(totalCost)}</div>
+      <div style="font-size:10px;color:var(--muted)">covers all unknown scenarios</div>
+    </div>
+    <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em">Estimated exposure reduction</div>
+      <div style="font-size:22px;font-weight:800;color:var(--green);margin:4px 0">${Math.round(totalReduction*100)}%</div>
+      <div style="font-size:10px;color:var(--muted)">across all unanticipated events</div>
+    </div>
+  </div>`;
+
+  html += `<div style="margin-bottom:14px;padding:10px;background:rgba(167,139,250,0.08);border-radius:6px;font-size:12px;color:var(--accent2);border-left:3px solid var(--accent);line-height:1.6">
+    <strong>Key distinction from SIBYL:</strong> SIBYL's cost-benefit analysis compares the cost of a specific fix against a specific known event. AGNOSIA cannot do that — this scenario has no precedent. Instead, we invest in detection speed, physical resilience, and adaptive capacity — capabilities that reduce exposure across <em>any</em> unknown event, not just this one.
+  </div>`;
+
+  html += `<div class="cba-grid">`;
+
+  // Left: Unmitigated exposure breakdown
+  html += `<div class="cba-card"><h4>📉 Unanticipated Scenario — Where the Exposure Comes From</h4>`;
   const categories = [
-    { label:'Operational downtime (no protocol to accelerate recovery)', pct:0.40 },
-    { label:'Emergency improvised response cost premium', pct:0.25 },
+    { label:'Operational downtime — no protocol to accelerate recovery', pct:0.40 },
+    { label:'Improvised response cost premium vs. prepared response', pct:0.25 },
     { label:'Unknown complication treatment costs', pct:0.15 },
     { label:'Reputational / patient diversion losses', pct:0.12 },
-    { label:'Regulatory / post-incident review costs', pct:0.08 },
+    { label:'Regulatory / post-incident review', pct:0.08 },
   ];
   categories.forEach(c => {
     html += `<div class="cba-row"><span class="label">${c.label}</span><span class="val red">${fmt$M(lossAmt * c.pct)}</span></div>`;
   });
-  html += `<div class="cba-row" style="border-top:1px solid var(--border);margin-top:4px;padding-top:8px"><span class="label" style="font-weight:700;color:var(--text)">Total Unknown Exposure</span><span class="val red" style="font-size:15px">${fmt$M(lossAmt)}</span></div>`;
-  html += `<div style="margin-top:8px;font-size:11px;color:var(--warn);line-height:1.5">⚠ Unknown unknowns cannot be precisely estimated. This represents a plausible floor for a facility of this size — actual exposure could be significantly higher for truly novel events.</div>`;
+  html += `<div class="cba-row" style="border-top:1px solid var(--border);margin-top:4px;padding-top:8px"><span class="label" style="font-weight:700;color:var(--text)">Floor Estimate</span><span class="val red" style="font-size:15px">${fmt$M(lossAmt)}</span></div>`;
+  html += `<div style="margin-top:8px;font-size:11px;color:var(--warn);line-height:1.5;padding:6px 8px;background:rgba(245,158,11,0.07);border-radius:4px">⚠ This is a floor, not a ceiling. Unknown-unknown events by definition exceed any model's assumptions — a truly novel scenario (pandemic, satellite blackout, BMS cyberattack) could multiply this by 3–10×.</div>`;
   html += `</div>`;
 
-  // Resilience investment strategies
-  html += `<div class="cba-card"><h4>🛡️ Resilience Investment Strategy (not mitigation — preparation)</h4>`;
-  html += `<div style="font-size:11px;color:var(--accent2);margin-bottom:8px;line-height:1.5">Unknown unknowns cannot be mitigated directly. Investment in detection speed, physical resilience, and adaptive capacity reduces impact across any unknown scenario — not just this one.</div>`;
-
-  const allInvest = [...investments.detection, ...investments.resilience, ...investments.adaptive];
-  let totalCost = 0, totalReduction = 0;
-  allInvest.forEach(inv => {
-    totalCost += inv.cost;
-    totalReduction = 1 - (1 - totalReduction) * (1 - inv.annualized_risk_reduction);
-    const saving = lossAmt * inv.annualized_risk_reduction;
-    html += `<div class="cba-row"><span class="label">${inv.name}</span><span></span></div>`;
-    html += `<div class="cba-row" style="padding-left:10px;border-bottom:none"><span class="label">Investment</span><span class="val yellow">${fmt$M(inv.cost)}</span></div>`;
-    html += `<div class="cba-row" style="padding-left:10px"><span class="label">Risk reduction value</span><span class="val green">${fmt$M(saving)}/yr</span></div>`;
+  // Right: Resilience investments by type
+  html += `<div class="cba-card"><h4>🛡️ Resilience Investment Portfolio — Detection, Hardening, Adaptation</h4>`;
+  html += `<div style="font-size:11px;color:var(--accent2);margin-bottom:8px;line-height:1.5">These investments create value across all future unknown unknowns — not just this one scenario. That's the fundamental difference from SIBYL-style mitigation.</div>`;
+  ['detection','resilience','adaptive'].forEach(type => {
+    const typeLabel = type === 'detection' ? '🔍 Detection' : type === 'resilience' ? '🏗 Physical Resilience' : '🔄 Adaptive Capacity';
+    const typeColor = type === 'detection' ? 'var(--accent2)' : type === 'resilience' ? 'var(--cyan)' : 'var(--warn)';
+    investments[type].forEach((inv, idx) => {
+      const saving = lossAmt * inv.annualized_risk_reduction;
+      html += `<div style="margin-bottom:8px">`;
+      html += `<div class="cba-row" style="padding-bottom:2px"><span style="font-size:9px;font-weight:700;color:${typeColor};margin-right:4px">${typeLabel}</span><span class="label" style="font-weight:600;color:var(--text)">${inv.name}</span></div>`;
+      html += `<div class="cba-row" style="padding-left:10px;border-bottom:none"><span class="label">Investment</span><span class="val yellow">${fmt$M(inv.cost)}</span></div>`;
+      html += `<div class="cba-row" style="padding-left:10px;border-bottom:none"><span class="label">Scenario risk reduction value</span><span class="val green">${fmt$M(saving)}/event</span></div>`;
+      html += `<div class="cba-row" style="padding-left:10px"><span class="label">Timeframe</span><span style="font-size:11px;color:var(--muted)">${inv.timeframe}</span></div>`;
+      html += `<div style="font-size:11px;color:var(--muted);padding:3px 10px;line-height:1.5">${inv.desc}</div>`;
+      html += `</div>`;
+    });
   });
   html += `</div>`;
   html += `</div>`;
 
   // Visual bars
-  html += `<div class="cba-compare-chart">`;
+  html += `<div class="cba-compare-chart" style="margin-top:14px">`;
+  html += `<div style="font-size:11px;color:var(--muted);margin-bottom:10px">Investment cost (purple bar) vs. scenario risk reduction value (green bar) for each resilience category</div>`;
   ['detection','resilience','adaptive'].forEach(type => {
-    const label = type === 'detection' ? '🔍 Detection Investment' : type === 'resilience' ? '🏗️ Physical Resilience Investment' : '🔄 Adaptive Capacity Investment';
-    const typeInvests = investments[type];
-    typeInvests.forEach(inv => {
+    investments[type].forEach(inv => {
       const costPct = Math.min(100, Math.round(inv.cost / lossAmt * 100));
       const savingPct = Math.min(100, Math.round(inv.annualized_risk_reduction * 100));
-      html += `<div class="cba-bar-label">${inv.name}</div>`;
+      html += `<div class="cba-bar-label">${inv.name} <span style="color:var(--green);font-weight:700">(${Math.round(inv.annualized_risk_reduction*100)}% risk reduction)</span></div>`;
       html += `<div class="cba-bar-track"><div class="cba-bar-fill" style="width:0%;background:var(--accent)" data-w="${Math.min(costPct,100)}">${fmt$M(inv.cost)} investment</div></div>`;
-      html += `<div class="cba-bar-track"><div class="cba-bar-fill" style="width:0%;background:var(--green)" data-w="${savingPct}">${Math.round(inv.annualized_risk_reduction*100)}% scenario risk reduction value</div></div>`;
-      html += `<div style="margin-bottom:8px"></div>`;
+      html += `<div class="cba-bar-track"><div class="cba-bar-fill" style="width:0%;background:var(--green)" data-w="${savingPct}">${Math.round(inv.annualized_risk_reduction*100)}% reduction in scenario impact</div></div>`;
+      html += `<div style="margin-bottom:10px"></div>`;
     });
   });
   html += `</div>`;
 
-  const totalRoi = Math.round((lossAmt * totalReduction - totalCost) / totalCost * 100);
-  html += `<div class="cba-verdict"><strong>Resilience investment portfolio ROI:</strong> ${fmt$M(totalCost)} total investment reduces unknown-scenario exposure by an estimated ${Math.round(totalReduction*100)}% across this and similar unanticipated events. Estimated net value: ${fmt$M(lossAmt * totalReduction - totalCost)} (${totalRoi}% ROI). <strong>Key principle:</strong> These investments create value against any unknown event, not just this one scenario.</div>`;
-  html += `<div class="unknown-caveat">⚠ Unlike known-risk mitigation, the ROI of resilience investment against unknown unknowns cannot be precisely calculated — the probability distribution of unanticipatable events is, by definition, unknown. These estimates represent the lower bound of resilience value across all plausible unknown scenarios.</div>`;
+  html += `<div class="cba-verdict"><strong>Resilience portfolio ROI:</strong> ${fmt$M(totalCost)} total investment reduces unknown-scenario exposure by ~${Math.round(totalReduction*100)}% across this and similar unanticipated events. Net value: ${fmt$M(lossAmt * totalReduction - totalCost)} (${totalRoi}% ROI). <strong>Key principle:</strong> This portfolio is not insurance against one event — it's the capacity to survive any event that hasn't been named yet.</div>`;
+  html += `<div class="unknown-caveat">⚠ Unlike SIBYL cost-benefit analysis, the ROI here cannot be precisely calculated. The probability distribution of unanticipatable events is, by definition, unknown. These figures represent the lower bound of resilience value — the actual value is likely higher because resilience investments compound across multiple future unknown events.</div>`;
 
   document.getElementById('cbaContent').innerHTML = html;
   requestAnimationFrame(() => {
@@ -1157,15 +1233,16 @@ function renderAdaptiveRecs(risks, beds, infraAge){
   list.innerHTML = '';
 
   const recs = [
-    { type:'detection', title:'Deploy hospital-wide anomaly detection dashboard', priority:'high', cost:'$150K–400K', saving:'30+ minutes earlier detection per novel event', desc:'The first indicator of an unknown unknown is always an anomaly in existing data. Automated cross-system anomaly detection creates the earliest possible warning regardless of the nature of the unknown event.', typeName:'Detection' },
-    { type:'resilience', title:'Achieve N+2 redundancy on all critical utilities', priority:'high', cost:'$800K–2M (phased)', saving:'Prevents cascade from any single unknown failure', desc:'Unknown failures propagate through shared infrastructure. Building N+2 redundancy across power, water, gas, and communications means no single unknown failure can cascade into a clinical crisis.', typeName:'Physical Resilience' },
-    { type:'adaptive', title:'Create scenario-agnostic emergency decision protocol', priority:'high', cost:'$20K–50K to develop', saving:'60% faster command decisions for novel events', desc:'Standard hospital protocols fail during unknowns because they assume a known situation type. A scenario-agnostic protocol defines decision principles rather than steps — what criteria to use, not what to do — enabling adaptive response.', typeName:'Adaptive Capacity' },
-    { type:'detection', title:'Establish "unknown etiology" clinical cluster detection trigger', priority:'high', cost:'$30K–80K', saving:'72+ hours earlier outbreak identification', desc:'Most unknown clinical threats first appear as clusters of unusual presentations. A formal "unknown etiology" cluster trigger — 3+ similar unusual cases in 72 hours → escalate — creates a protocol hook for the unanticipatable.', typeName:'Detection' },
-    { type:'resilience', title:'Build cross-functional surge capacity with unknown-use designation', priority:'med', cost:'$400K–1.2M', saving:'30–50% reduction in surge response improvisation', desc:'Physical surge capacity — additional beds, storage, generator capacity — creates resilience against unknown surges regardless of their cause. It is the physical equivalent of a scenario-agnostic protocol.', typeName:'Physical Resilience' },
-    { type:'adaptive', title:'Cross-train 20% of clinical staff in adjacent care roles', priority:'med', cost:'$100K–250K/yr', saving:'Prevents staffing collapse during novel scenarios', desc:'Unknown events disrupt normal staffing patterns. Cross-trained staff can fill gaps that standard credentialing does not cover, enabling adaptive coverage when the scenario is novel.', typeName:'Adaptive Capacity' },
-    { type:'resilience', title:'Implement comprehensive supply chain country-of-origin mapping', priority:'med', cost:'$20K–60K audit', saving:'Prevents invisible correlated shortages', desc:'Unknown supply disruptions arise from correlated sourcing that hospitals do not track. Mapping every critical supply to country and factory of origin reveals invisible vulnerabilities before they become unknown crises.', typeName:'Physical Resilience' },
-    { type:'detection', title:'Establish direct connection to CDC, FDA, and state emergency data feeds', priority:'med', cost:'$10K integration + annual maintenance', saving:'Days earlier awareness of emerging external threats', desc:'Unknown threats often become known at the system level before local manifestation. Direct connections to federal and state surveillance systems provide the earliest possible signal for externally-originating unknowns.', typeName:'Detection' },
-    { type:'adaptive', title:'Annual full-scale unknown scenario exercise ("tabletop without a scenario")', priority:'med', cost:'$20K–40K/exercise', saving:'Builds adaptive response muscle memory', desc:'Standard exercises test known scenarios. An "unknown" exercise presents a deliberately incomplete situation and evaluates how the team builds understanding and makes decisions under true uncertainty.', typeName:'Adaptive Capacity' },
+    { type:'detection', title:'Deploy hospital-wide anomaly detection dashboard', priority:'high', cost:'$150K–400K', saving:'30+ minutes earlier detection per novel event', desc:'The first indicator of an unknown unknown is always an anomaly in existing data. Automated cross-system anomaly detection creates the earliest possible warning regardless of the nature of the unknown event.', typeName:'Detection', why:'Standard monitoring looks for expected problems. Anomaly detection looks for anything unusual — which is exactly what an unknown unknown produces first.' },
+    { type:'resilience', title:'Achieve N+2 redundancy on all critical utilities', priority:'high', cost:'$800K–2M (phased)', saving:'Prevents cascade from any single unknown failure', desc:'Unknown failures propagate through shared infrastructure. Building N+2 redundancy across power, water, gas, and communications means no single unknown failure can cascade into a clinical crisis.', why:'In SIBYL we know which utility will fail during a hurricane. In AGNOSIA we don\'t — so the entire utility infrastructure must be hardened, not just the most likely failure point.' },
+    { type:'adaptive', title:'Create scenario-agnostic emergency decision protocol', priority:'high', cost:'$20K–50K to develop', saving:'60% faster command decisions for novel events', desc:'Standard hospital protocols fail during unknowns because they assume a known situation type. A scenario-agnostic protocol defines decision principles rather than steps — what criteria to use, not what to do — enabling adaptive response.', why:'This is the single most important recommendation for unknown unknowns. SIBYL protocols say "if hurricane, then activate ICS at H-72." This protocol says "if unprecedented, then establish situational awareness → protect life safety → contain → characterize." It works for anything.' },
+    { type:'detection', title:'Establish "unknown etiology" clinical cluster detection trigger', priority:'high', cost:'$30K–80K', saving:'72+ hours earlier outbreak identification', desc:'Most unknown clinical threats first appear as clusters of unusual presentations. A formal "unknown etiology" cluster trigger — 3+ similar unusual cases in 72 hours → escalate — creates a protocol hook for the unanticipatable.', why:'COVID was first noticed as a cluster of unusual pneumonia cases. The GPS satellite degradation scenario would first appear as a cluster of unusual pump and device errors. The trigger is the same regardless of cause.' },
+    { type:'resilience', title:'Implement network segmentation to isolate building management from clinical IT', priority:'high', cost:'$150K–400K', saving:'Prevents BMS/cyber attack lateral movement into clinical systems', desc:'Building management systems (HVAC, doors, elevators) are on the same network as clinical systems at most hospitals — this is a hidden dependency almost no one has mapped. Segmentation is a one-time investment that prevents an entire class of unanticipatable attacks.', why:'This is an example of an unknown unknown that becomes known once you look for it. BMS-to-clinical-IT lateral movement is not in any standard risk register — but the attack vector is real and the fix is straightforward once you know to look for it.' },
+    { type:'resilience', title:'Build cross-functional surge capacity with unknown-use designation', priority:'med', cost:'$400K–1.2M', saving:'30–50% reduction in surge response improvisation', desc:'Physical surge capacity — additional beds, storage, generator capacity — creates resilience against unknown surges regardless of their cause. It is the physical equivalent of a scenario-agnostic protocol.', why:'In SIBYL, surge capacity is sized for pandemic or hurricane scenarios. In AGNOSIA, we size it for "whatever creates a surge we have never seen before." The investment is the same — the framing and the floor capacity requirement differs.' },
+    { type:'adaptive', title:'Cross-train 20% of clinical staff in adjacent care roles', priority:'med', cost:'$100K–250K/yr', saving:'Prevents staffing collapse during novel scenarios', desc:'Unknown events disrupt normal staffing patterns in ways that specific-role protocols cannot address. Cross-trained staff can fill gaps that standard credentialing does not cover, enabling adaptive coverage when the scenario is novel.', why:'Standard staffing plans assume known absences — a hurricane, a pandemic. Cross-training is for the scenario where the staffing crisis arises from a cause no one anticipated — and standard surge staffing contracts cannot respond fast enough.' },
+    { type:'resilience', title:'Map all critical supply items to country and factory of origin', priority:'med', cost:'$20K–60K audit', saving:'Prevents invisible correlated shortages', desc:'Unknown supply disruptions arise from correlated sourcing that hospitals do not track. Mapping every critical supply to country and factory of origin reveals invisible vulnerabilities before they become unknown crises.', why:'Most hospitals discovered during COVID that >80% of their critical supplies came from 2–3 countries they had never tracked. This recommendation turns an unknown unknown (correlated sourcing) into a known unknown — a vastly safer position.' },
+    { type:'detection', title:'Establish direct connection to CDC, FDA, and state emergency data feeds', priority:'med', cost:'$10K integration + annual maintenance', saving:'Days earlier awareness of emerging external threats', desc:'Unknown threats often become known at the system level before local manifestation. Direct connections to federal and state surveillance systems provide the earliest possible signal for externally-originating unknowns.', why:'An unknown unknown at your hospital may already be a known unknown at CDC or FDA. Direct data feeds mean you are not waiting to read it in the news — you receive it as soon as the system flags it.' },
+    { type:'adaptive', title:'Annual full-scale unknown scenario exercise ("tabletop without a scenario")', priority:'med', cost:'$20K–40K/exercise', saving:'Builds adaptive response muscle memory', desc:'Standard exercises test known scenarios. An "unknown" exercise presents a deliberately incomplete situation — a cluster of unusual ED presentations, unexplained equipment failures, an unidentified chemical exposure — and evaluates how the team builds understanding and makes decisions under true uncertainty.', why:'Adaptive response is a skill, not a protocol. This exercise is to AGNOSIA what a hurricane drill is to SIBYL — except the goal is not to practice a specific response, but to practice the cognitive process of responding to something you have never seen before.' },
   ];
 
   recs.forEach(r => {
@@ -1185,6 +1262,7 @@ function renderAdaptiveRecs(risks, beds, infraAge){
         <span>Value: <strong>${r.saving}</strong></span>
       </div>
       <div class="rec-desc">${r.desc}</div>
+      <div class="rec-why">→ Why AGNOSIA (not SIBYL) recommends this: ${r.why}</div>
     `;
     list.appendChild(item);
   });
